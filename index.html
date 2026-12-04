@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f7f4" />
+  <title>OAuth Readiness — Composio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#library" aria-label="OAuth Readiness home"><span class="brandmark">◉</span><span>composio<span class="brand-light">/readiness</span></span></a>
+      <nav><a href="#library">Guides</a><a href="#how-it-works">How it works</a></nav>
+      <button class="top-cta" id="submit-app-top">Explore an app <span>↗</span></button>
+    </header>
+
+    <main>
+      <section class="hero" id="library">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> OAUTH SETUP, MADE CLEAR</div>
+          <h1>Know what it takes<br>before you <em>connect.</em></h1>
+          <p>Practical, evidence-backed guides to getting an app OAuth-ready. See the work, the wait, and where a human needs to step in.</p>
+          <div class="hero-actions"><button class="button-primary" id="explore-app">Find your app <span>↓</span></button><span class="micro-note">Start with the fastest path: check managed OAuth first.</span></div>
+        </div>
+        <div class="hero-card">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="hero-center"><div class="center-icon">↗</div><span>YOUR INTEGRATION</span></div>
+          <div class="orbit-node node-google"><b>G</b><small>Google</small></div>
+          <div class="orbit-node node-slack"><b>#</b><small>Slack</small></div>
+          <div class="orbit-node node-jira"><b>◈</b><small>Atlassian</small></div>
+          <div class="orbit-node node-composio"><b>◉</b><small>Composio</small></div>
+          <div class="orbit-label label-top">PROVIDER APP</div><div class="orbit-label label-bottom">USER CONSENT</div>
+        </div>
+      </section>
+
+      <section class="managed-banner">
+        <div class="managed-icon">✳</div><div><strong>Do you need your own OAuth app?</strong><p>Composio may already manage one for your toolkit. Check before you start building.</p></div>
+        <a href="https://docs.composio.dev/toolkits/managed-auth" target="_blank" rel="noreferrer">Check managed auth <span>↗</span></a>
+      </section>
+
+      <section class="library-section" id="guides">
+        <div class="section-heading"><div><div class="eyebrow muted">THE GUIDE LIBRARY <span class="count-pill">03</span></div><h2>Pick up where you are.</h2></div><div class="library-meta"><span class="live-dot"></span> 3 guides · evidence checked</div></div>
+        <div class="search-row"><div class="searchbox"><span>⌕</span><input id="search" placeholder="Search apps or setup tasks…" autocomplete="off"><kbd>/</kbd></div><button class="filter-button" id="filter-easy">All setup levels <span>⌄</span></button></div>
+        <div class="guide-grid" id="guide-grid"></div>
+        <div class="not-here"><div class="not-here-mark">✳</div><div><strong>Not seeing your app?</strong><p>Give the research agent a starting point. It’ll draft a first-pass guide and flag what needs verification.</p></div><button class="button-outline" id="generate-start">Generate a guide <span>↗</span></button></div>
+      </section>
+
+      <section class="detail-section" id="guide-detail" hidden></section>
+
+      <section class="generator-section" id="generator" hidden>
+        <div class="generator-left"><div class="eyebrow muted">RESEARCH AGENT <span class="beta-pill">BETA</span></div><h2>Make a guide<br>for any app.</h2><p>Enter an app name or developer URL. This demo builds a shareable first-pass checklist from a local template, then marks provider-specific details that need a live source check.</p><div class="agent-promise"><span>✳</span><div><b>Evidence over guesses</b><small>Unknown provider rules stay marked as unknown.</small></div></div></div>
+        <div class="generator-card"><label for="app-input">APP NAME OR DEVELOPER URL</label><div class="input-wrap"><span>↗</span><input id="app-input" placeholder="e.g. Linear or developer.linear.app" /></div><button class="button-primary full" id="generate-button">Build my first-pass guide <span>→</span></button><p class="form-footnote">No credentials. This demo uses a local template; it does not fetch this URL.</p><div id="generated-result"></div></div>
+      </section>
+
+      <section class="how-section" id="how-it-works"><div class="eyebrow muted">A QUICK MODEL</div><h2>Three parties. One clear path.</h2><div class="how-grid"><article><div class="how-num">01</div><h3>Your integration</h3><p>Decide which user actions you need. Keep requested permissions as narrow as the job allows.</p></article><article><div class="how-num">02</div><h3>Provider’s OAuth app</h3><p>This app defines the consent screen, callback, scopes, and sometimes a review or verification process.</p></article><article><div class="how-num">03</div><h3>Your user connects</h3><p>With Composio, the user authorizes through a Connect Link. Composio handles token storage and refresh.</p></article></div></section>
+    </main>
+    <footer><a class="brand" href="#library"><span class="brandmark">◉</span><span>composio<span class="brand-light">/readiness</span></span></a><span>Guidance you can act on. Evidence you can check.</span><a href="https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app" target="_blank" rel="noreferrer">Managed vs. custom auth ↗</a></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
