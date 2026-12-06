@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/[...path].js": {
+      "includeFiles": "data/guides.json,server/prompts/oauth-guide.md",
+      "maxDuration": 60
+    }
+  }
+}

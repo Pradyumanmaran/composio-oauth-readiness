@@ -1,0 +1,270 @@
+[
+  {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "short": "Google",
+    "mark": "G",
+    "color": "google",
+    "category": "Data & files",
+    "level": "High effort",
+    "tone": "high",
+    "active": "2–4 hrs",
+    "wait": "Variable",
+    "effort": "Medium",
+    "description": "The setup is quick; public verification can be the long pole when you request sensitive or restricted scopes.",
+    "managed": "Composio-managed OAuth is available for Google Drive. Use it unless you need your own consent-screen brand, custom scopes, or a separate quota.",
+    "steps": [
+      [
+        "Choose the access path",
+        "Check Composio managed auth for the exact toolkit and OAuth method. Decide whether the managed app meets your branding, scope, and quota needs.",
+        "10 min",
+        "Agent can check the directory; you choose the trade-off.",
+        "You have chosen managed or custom OAuth and recorded why.",
+        [
+          "source-2"
+        ]
+      ],
+      [
+        "Configure Google Auth Platform",
+        "Create or select a Cloud project, configure branding and audience, and add authorized domains and developer contact details.",
+        "30–60 min",
+        "Requires your Google Cloud account and truthful product details.",
+        "The project has a configured audience, app details, and verified domains.",
+        [
+          "source-1"
+        ]
+      ],
+      [
+        "Build and test in the right state",
+        "For External apps in Testing, add test users. Google documents a 100-user cap for this state. Internal apps are limited to the Workspace organization.",
+        "30–90 min",
+        "A Workspace admin can still block an app under organization policy.",
+        "A test account can consent and complete a connection in the chosen app state.",
+        [
+          "source-1"
+        ]
+      ],
+      [
+        "Plan verification only if needed",
+        "Sensitive or restricted scopes can require verification for broad public access. Start with the narrowest scopes and review the current scope list before committing.",
+        "1–2 hrs active",
+        "Google review time varies; no dependable duration is promised here. Prepare a demo, privacy policy, and scope justification if requested.",
+        "You know whether your scopes require verification and have a review plan if they do.",
+        [
+          "source-1",
+          "source-3"
+        ]
+      ]
+    ],
+    "blockers": [
+      "App stuck in Testing? Confirm the user is on the test-user list or switch audience only when appropriate.",
+      "Unverified warning or access cap? Check whether requested scopes are sensitive/restricted and whether public access is necessary.",
+      "Workspace users cannot connect? Ask the organization admin to review OAuth app access policy."
+    ],
+    "sources": [
+      [
+        "Google OAuth app state overview",
+        "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+        "Explains Internal vs External audiences, Testing limits, and when public verification applies."
+      ],
+      [
+        "Composio managed OAuth directory",
+        "https://docs.composio.dev/toolkits/managed-auth",
+        "Lists supported OAuth toolkits that may use Composio-managed apps."
+      ],
+      [
+        "Google verification troubleshooting",
+        "https://developers.google.com/people/v1/troubleshoot-authentication-authorization",
+        "Troubleshooting reference for Google OAuth verification and access warnings."
+      ]
+    ],
+    "tested": "Desk-checked against Google’s published app-state overview and Composio’s managed OAuth directory. No Cloud project or verification submission was performed.",
+    "uncertainties": [
+      "The exact verification path depends on the final audience and scopes. No Google Cloud project was configured, so this guide does not confirm which verification steps your app will trigger.",
+      "Google does not promise a review duration for this specific app; the wait estimate is intentionally not a fixed SLA."
+    ]
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "short": "Slack",
+    "mark": "#",
+    "color": "slack",
+    "category": "Communication",
+    "level": "Medium effort",
+    "tone": "medium",
+    "active": "1–3 hrs",
+    "wait": "Marketplace review only; timing not stated",
+    "effort": "Low–medium",
+    "description": "OAuth can support installs beyond one workspace. Pilot distribution and commercial Marketplace review are separate steps.",
+    "managed": "Composio lists managed Slack apps. The Standard and Legacy options differ in approval status, rate limits, and message triggers; check the current guide before choosing.",
+    "steps": [
+      [
+        "Choose distribution scope",
+        "Decide whether this is for one workspace, selected workspaces, or broad public distribution. OAuth installation is the route for installs beyond your own workspace.",
+        "15 min",
+        "The product owner confirms the intended rollout.",
+        "The intended workspace or public distribution path is written down.",
+        [
+          "source-1"
+        ]
+      ],
+      [
+        "Create the app and trim scopes",
+        "Create a Slack app, enable only the APIs/features you need, then add the narrowest bot and user scopes for those features.",
+        "30–60 min",
+        "A Slack workspace owner may control installation and approvals.",
+        "Every requested scope maps to a feature you plan to ship.",
+        [
+          "source-3"
+        ]
+      ],
+      [
+        "Configure OAuth & Redirect URLs",
+        "Enable OAuth, add the exact callback URL used by your integration, and match the scopes in your authorization flow to the app settings.",
+        "20–45 min",
+        "The developer verifies callback and install flow end to end.",
+        "The redirect URL exactly matches the callback used by your integration.",
+        [
+          "source-3"
+        ]
+      ],
+      [
+        "Decide whether to list in Marketplace",
+        "Unlisted OAuth distribution can support a pilot across workspaces. Slack says apps intended for commercial distribution should be submitted and approved for Marketplace listing. Check eligibility before planning that review.",
+        "1–2 hrs active",
+        "Review timing and eligibility are not estimated; Slack’s current submission rules may change.",
+        "You have chosen a pilot or commercial distribution path and know whether Marketplace review applies.",
+        [
+          "source-2"
+        ]
+      ]
+    ],
+    "blockers": [
+      "OAuth install is unavailable? Confirm public distribution is enabled for your intended OAuth flow.",
+      "A workspace rejects installs? Ask an owner whether app approval settings restrict installation.",
+      "A scope feels too broad? Map every requested permission to a user-facing feature and remove anything unnecessary."
+    ],
+    "sources": [
+      [
+        "Composio managed Slack apps",
+        "https://docs.composio.dev/toolkits/managed-auth",
+        "Directory for checking whether the Slack toolkit has a Composio-managed OAuth option."
+      ],
+      [
+        "Slack app distribution",
+        "https://docs.slack.dev/app-management/distribution/",
+        "Distinguishes single-workspace, unlisted pilot distribution, and Marketplace review for commercial distribution."
+      ],
+      [
+        "Slack app permissions",
+        "https://api.slack.com/help/articles/115003461503-Understand-app-permissions-",
+        "Explains Slack app permission types and what users/admins see during authorization."
+      ],
+      [
+        "Slack app approval settings",
+        "https://api.slack.com/help/articles/360001670528-Security-recommendations-for-approving-apps",
+        "Documents workspace app approval controls that can block installation."
+      ]
+    ],
+    "tested": "Checked Slack’s current app distribution guidance. It distinguishes unlisted OAuth installs for pilots from Marketplace review for commercial distribution. Replaced the old legacy-page link and updated the guide wording. No Slack app was created or submitted for review.",
+    "uncertainties": [
+      "Marketplace eligibility and review duration have not been checked for a specific Slack app.",
+      "A workspace admin may impose separate installation approval rules."
+    ]
+  },
+  {
+    "id": "atlassian",
+    "name": "Atlassian",
+    "short": "Atlassian",
+    "mark": "◈",
+    "color": "atlassian",
+    "category": "Work management",
+    "level": "Medium effort",
+    "tone": "medium",
+    "active": "1–2 hrs",
+    "wait": "Review wait if approval is needed",
+    "effort": "Medium",
+    "description": "The 3LO setup is clear, but apps are private by default. Sharing and Atlassian review affect the path for users outside your account.",
+    "managed": "Composio lists Jira and Confluence among managed OAuth toolkits. Check the specific toolkit and method before creating your own provider app.",
+    "steps": [
+      [
+        "Create an Atlassian 3LO app",
+        "Create one OAuth 2.0 (3LO) integration for your product. Atlassian recommends one distributable app; do not ask customers to register individual 3LO apps or give you personal API tokens.",
+        "10–20 min",
+        "Requires an Atlassian account; choose the grant model with your product/security owner.",
+        "The app and grant type match the sites and accounts your users need to authorize.",
+        [
+          "source-3"
+        ]
+      ],
+      [
+        "Enable OAuth 2.0 (3LO)",
+        "In Authorization, configure 3LO and set a callback URL that exactly matches the redirect_uri used in your implementation.",
+        "10–20 min",
+        "Agent can compare strings; a developer owns the deployed callback.",
+        "The saved callback exactly matches the redirect_uri in your implementation.",
+        [
+          "source-1"
+        ]
+      ],
+      [
+        "Add product APIs and scopes",
+        "Add the Jira or Confluence API, then choose only the scopes your features need. Scope changes require users to consent again.",
+        "15–30 min",
+        "Product/API choice depends on the integration’s actual feature set.",
+        "The required product API and narrowest needed scopes are enabled.",
+        [
+          "source-1"
+        ]
+      ],
+      [
+        "Enable sharing and decide on review",
+        "3LO apps are private by default. Enable sharing to distribute to others. Users see a warning for an unapproved integration; follow Atlassian’s approval steps if you need review. A Marketplace listing is not required to apply for approval.",
+        "15–30 min active",
+        "Review timing is not stated in the setup guide. Confirm current policy before broad rollout.",
+        "Sharing and review needs are understood for your audience.",
+        [
+          "source-2"
+        ]
+      ],
+      [
+        "Implement and test the code flow",
+        "Use authorization code flow, pass state tied to the user session, exchange the code, and confirm site access.",
+        "20–60 min",
+        "You need a working callback endpoint to complete a real connection.",
+        "A test authorization returns the expected site access.",
+        [
+          "source-1"
+        ]
+      ]
+    ],
+    "blockers": [
+      "Redirect mismatch? Compare scheme, host, path, and trailing slash exactly.",
+      "No API scope available? Add the relevant API to the app first, then configure its permissions.",
+      "User granted access but a site is missing? Check site access and whether the account can access that product site."
+    ],
+    "sources": [
+      [
+        "Atlassian OAuth 2.0 (3LO) guide",
+        "https://developer.atlassian.com/cloud/jira/service-desk/oauth-2-authorization-code-grants-3lo-for-apps/",
+        "Documents 3LO creation, callback configuration, authorization, token exchange, and the single distributable app model."
+      ],
+      [
+        "Atlassian third-party review steps",
+        "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "Explains Marketplace and integration approval routes and their requirements."
+      ],
+      [
+        "Composio managed OAuth directory",
+        "https://docs.composio.dev/toolkits/managed-auth",
+        "Directory for checking whether the relevant Atlassian toolkit has managed OAuth."
+      ]
+    ],
+    "tested": "Desk-checked Atlassian’s current 3LO and Marketplace documentation. Confirmed callback, scopes, sharing, and review details; added Atlassian’s current guidance to use one distributable integration app rather than asking each customer to create an app or provide API tokens. No Developer Console setup or review submission was attempted.",
+    "uncertainties": [
+      "The exact sharing and approval path depends on your product, audience, and current Atlassian account settings. No Developer Console app was created.",
+      "Atlassian does not state a review duration in the cited setup guidance."
+    ]
+  }
+]
