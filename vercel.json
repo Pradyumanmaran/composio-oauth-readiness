@@ -4,7 +4,7 @@
   "functions": {
     "api/[...path].js": {
       "includeFiles": "data/guides.json,server/prompts/oauth-guide.md",
-      "maxDuration": 60
+      "maxDuration": 120
     }
   }
 }
