@@ -61,8 +61,10 @@ function htmlText(html) {
 async function fetchPublicPage(value, redirectsLeft = 3) {
   const parsed = new URL(value);
   if (!urlIsSafe(parsed.toString())) throw new Error("Use a public HTTPS documentation URL.");
-  const addresses = await lookup(parsed.hostname, { all: true, verbatim: true });
-  const address = addresses.find((entry) => entry.family === 4 && isPublicIpv4(entry.address));
+  // Only IPv4 records are judged and used: the request below is pinned to one public IPv4 address, so IPv6 records
+  // (returned by hosted resolvers such as Vercel's) cannot be reached and must not make a public site look private.
+  const addresses = (await lookup(parsed.hostname, { all: true })).filter((entry) => entry.family === 4);
+  const address = addresses.find((entry) => isPublicIpv4(entry.address));
   if (!address || addresses.some((entry) => !isPublicIpv4(entry.address))) throw new Error("That website did not resolve only to public addresses.");
   return new Promise((resolve, reject) => {
     const request = https.request({ hostname: parsed.hostname, port: 443, path: `${parsed.pathname}${parsed.search}`, method: "GET", servername: parsed.hostname, lookup: (_host, options, callback) => (options?.all ? callback(null, [{ address: address.address, family: 4 }]) : callback(null, address.address, 4)), headers: { "User-Agent": "OAuthReadinessResearch/1.0", Accept: "text/html,text/plain;q=0.9" } }, (response) => {
