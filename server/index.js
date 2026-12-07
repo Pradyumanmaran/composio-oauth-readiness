@@ -178,7 +178,7 @@ function parseGuide(raw) {
 
 // Models sometimes leave Markdown emphasis and inline "Source: source-3" notes in prose; citations are shown separately.
 function tidyText(value) {
-  if (typeof value === "string") return value.replace(/\*\*(.+?)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1").replace(/\s*\(?Sources?:\s*source-\d+(?:\s*(?:,|and)\s*source-\d+)*\)?\.?/gi, "").replace(/\s{2,}/g, " ").trim();
+  if (typeof value === "string") return value.replace(/\*\*(.+?)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1").replace(/\s*\(?Sources?:\s*source-\d+(?:\s*(?:,|and)\s*source-\d+)*\)?\.?/gi, "").replace(/\s*\((?:see\s+)?source-\d+(?:\s*(?:,|and)\s*source-\d+)*\)/gi, "").replace(/;?\s*see source-\d+\.?/gi, ".").replace(/\s{2,}/g, " ").trim();
   if (Array.isArray(value)) return value.map(tidyText);
   if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, k === "sourceIds" || k === "url" ? v : tidyText(v)]));
   return value;
