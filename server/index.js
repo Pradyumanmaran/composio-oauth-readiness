@@ -79,7 +79,8 @@ async function fetchPublicPage(value, redirectsLeft = 3, excerptChars = 6000) {
       }
       if (response.statusCode !== 200) { response.resume(); return reject(new Error(`The documentation page returned HTTP ${response.statusCode}.`)); }
       const type = String(response.headers["content-type"] || "");
-      if (!/text\/(html|plain)/i.test(type)) { response.resume(); return reject(new Error("Use a public HTML documentation page, not a PDF or download link.")); }
+      // Some documentation sites (Composio, Meta) serve Markdown to non-browser clients; it reads as plain text.
+      if (!/text\/(html|plain|markdown)/i.test(type)) { response.resume(); return reject(new Error("Use a public HTML documentation page, not a PDF or download link.")); }
       let body = ""; let size = 0; let finished = false;
       response.setEncoding("utf8");
       const finish = () => {
@@ -277,7 +278,7 @@ app.post("/api/research", clientLimiter, async (req, res) => {
         pages = await readSubmittedWebsite(websiteUrl);
         // For directory apps, also read the Composio toolkit page so managed-auth and default-scope claims are grounded, not guessed.
         if (resolvedFrom?.composioToolkit && urlIsSafe(resolvedFrom.composioToolkit)) {
-          const toolkitPage = await fetchPublicPage(resolvedFrom.composioToolkit, 3, 5000).catch(() => null);
+          const toolkitPage = await fetchPublicPage(resolvedFrom.composioToolkit, 3, 7000).catch((toolkitError) => { console.error(`research: Composio toolkit page not read: ${toolkitError.message}`); return null; });
           if (toolkitPage) pages.push({ ...toolkitPage, composio: true });
         }
         console.error(`research: fetched ${pages.length} page(s) in ${Date.now() - startedAt}ms`);
