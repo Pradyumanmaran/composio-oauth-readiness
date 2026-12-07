@@ -13,7 +13,7 @@ npm install
 cp .env.example .env
 ```
 
-Add an OpenRouter API key to `.env` to enable model-generated drafts. The default model is `openrouter/free`. The key stays server-side. `OPENROUTER_ENABLE_WEB_TOOLS` defaults to `false`: OpenRouter web search may have a separate per-search charge, so the safe default avoids that cost. In this mode, unfamiliar-app drafts are explicitly marked unverified and do not claim live web research. Do not enable web tools unless you have confirmed their pricing and chosen to accept it.
+Add an OpenRouter API key to `.env` to enable model-generated drafts. The default model is `openrouter/free`. The key stays server-side. `OPENROUTER_ENABLE_WEB_TOOLS` defaults to `false` to avoid separate OpenRouter search charges. When a user submits an official HTTPS website URL, the server fetches that public page and up to three relevant linked pages on the same domain, then sends their excerpts to the model to draft a guide with citations. The app does not save the fetched page text. A name-only request remains an explicitly unverified draft. The server does not search the wider web in either mode unless the separately priced OpenRouter tools are enabled.
 
 ```sh
 npm run dev
@@ -24,8 +24,8 @@ Open <http://localhost:5173>. The Vite frontend proxies `/api` requests to the l
 ## Demo walkthrough
 
 1. Start from **Find your app** on the home page. It takes you to the guide-library search bar. Search for a prepared app, open its guide, and review the setup path, effort estimate, approval wait, evidence, and remaining questions.
-2. For an app that is not in the library, either type its name into that same search bar and choose the generate option, or select **Explore an app** in the top-right navigation. Enter the app name or official developer website and generate a guide draft.
-3. In the zero-cost default, the draft does not search the live web and is marked unverified. Check provider-specific claims against the app’s official developer docs before relying on them. Live search/fetch tools are off by default because they may incur separate charges.
+2. For an app that is not in the library, either type its name into that same search bar and choose the generate option, or select **Explore an app** in the top-right navigation. For a guide grounded in current documentation, paste the app’s official developer or docs URL (for example, `https://developer.example.com`). The app reads that page and up to three relevant links on the same site. If you only enter a name, it creates an unverified draft; use a regular search engine yourself to find the official URL, then paste it here.
+3. A URL-based guide cites the pages actually fetched, but the app does not independently confirm that the site is official or search other domains. Review the cited pages and any uncertainty before relying on provider-specific details. Live web-search tools remain off by default because they may incur separate charges.
 4. Use **Copy guide link**. Generated guides are embedded in the URL, so the link opens the same guide without a database or server-side file storage. Avoid sharing sensitive text in guide inputs because the URL contains the generated guide.
 
 The Miro example also records an important fit check: Miro’s REST API does not support comments. Its separate MCP comment tools require an Enterprise plan and OAuth 2.1 through the MCP client; see the [evidence review](work/EVIDENCE_REVIEW.md).
@@ -40,7 +40,8 @@ Vercel usage can be subject to plan limits. OpenRouter’s `openrouter/free` mod
 
 - React 19, Vite 8, Tailwind CSS 4, and locally owned shadcn/ui-style components.
 - Prepared Google Drive, Slack, and Atlassian guides with setup estimates, approval caveats, blockers, handoffs, and source links.
-- Search that opens prepared guides or starts generation for unfamiliar app names.
+- Search that opens prepared guides or starts generation for unfamiliar app names and supplied developer URLs.
+- Direct, bounded fetch of a submitted public HTTPS site and up to three same-domain documentation links; page excerpts are sent to OpenRouter for drafting but not saved by the app.
 - A versioned research prompt that anchors drafts to the agent-builder connection job and marks unknowns.
 - A server-side OpenRouter integration with input validation, request timeout, and a basic in-memory request limit.
 - URL-carried generated guides for share links without a database. Prepared guides use stable catalog IDs.
@@ -51,7 +52,7 @@ Composio’s [Quickstart](https://docs.composio.dev/docs/quickstart) shows the d
 
 ## Limitations
 
-- Zero-cost mode does not perform live web search. Generated guides are unsourced drafts until official sources are checked; the UI must show that limitation.
+- Name-only generation does not perform live web search and remains an unverified draft. URL-based generation reads only the submitted site and a few relevant same-domain links; it cannot resolve an app name or discover sources across the wider web on its own.
 - Enabling OpenRouter web search/fetch may incur separate charges. Model free status does not mean every tool is free.
 - OpenRouter free-model availability and request quotas can change. No paid use is required by this repository; check account usage before experimenting.
 - No OAuth app was registered and no provider approval was submitted.
