@@ -176,7 +176,16 @@ function parseGuide(raw) {
   }
 }
 
-function cleanGuide(input, submitted, model, groundedSources = [], resolvedFrom = null) {
+// Models sometimes leave Markdown emphasis and inline "Source: source-3" notes in prose; citations are shown separately.
+function tidyText(value) {
+  if (typeof value === "string") return value.replace(/\*\*(.+?)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1").replace(/\s*\(?Sources?:\s*source-\d+(?:\s*(?:,|and)\s*source-\d+)*\)?\.?/gi, "").replace(/\s{2,}/g, " ").trim();
+  if (Array.isArray(value)) return value.map(tidyText);
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, k === "sourceIds" || k === "url" ? v : tidyText(v)]));
+  return value;
+}
+
+function cleanGuide(rawInput, submitted, model, groundedSources = [], resolvedFrom = null) {
+  const input = tidyText(rawInput);
   const sources = Array.isArray(input.sources) ? input.sources.slice(0, 12).map((s, i) => {
     let url = "";
     try { const parsed = new URL(String(s.url || "")); if (parsed.protocol === "https:") url = parsed.toString(); } catch {}
