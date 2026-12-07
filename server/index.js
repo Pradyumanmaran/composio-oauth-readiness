@@ -177,7 +177,7 @@ function cleanGuide(input, submitted, model, groundedSources = []) {
   return guide;
 }
 
-app.get("/api/health", (_req, res) => res.json({ ok: true, researchConfigured: Boolean(process.env.OPENROUTER_API_KEY) }));
+app.get("/api/health", (_req, res) => res.json({ ok: true, researchConfigured: Boolean(process.env.OPENROUTER_API_KEY), models: openRouterModels, researchBudgetMs, node: process.version }));
 
 app.get("/api/apps", async (req, res, next) => {
   try {
