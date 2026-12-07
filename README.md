@@ -13,7 +13,7 @@ npm install
 cp .env.example .env
 ```
 
-Add an OpenRouter API key to `.env` to enable model-generated drafts. `OPENROUTER_MODEL` is a comma-separated list tried in order; the default is `nvidia/nemotron-3.5-lightning:free,openrouter/free`, so a rate-limited or unavailable free model falls back to OpenRouter's free router. The key stays server-side. `OPENROUTER_ENABLE_WEB_TOOLS` defaults to `false` to avoid separate OpenRouter search charges. When a user submits an official HTTPS website URL, the server fetches that public page (following up to three HTTPS redirects, reading at most 3 MB of HTML) and up to three relevant linked pages on the same domain, preferring links about OAuth, scopes, or app review, then sends their excerpts to the model to draft a guide with citations. The model call is cut off after `RESEARCH_BUDGET_MS` (default 110 seconds, inside the hosted function's 120-second limit), so a slow free model returns a clear retry message instead of a silent failure. The app does not save the fetched page text. A name-only request remains an explicitly unverified draft. The server does not search the wider web in either mode unless the separately priced OpenRouter tools are enabled.
+Add an OpenRouter API key to `.env` to enable model-generated drafts. `OPENROUTER_MODEL` is a comma-separated list tried in order; the default is `nvidia/nemotron-3.5-lightning:free,openrouter/free`, so a rate-limited or unavailable free model falls back to OpenRouter's free router. Requests ask for JSON-object output and disable hidden reasoning (set `OPENROUTER_REASONING=true` to re-enable it); with reasoning on, the same free model took 36–100 seconds per guide instead of 15–25. Output that still fails to parse is retried on the next model. The key stays server-side. `OPENROUTER_ENABLE_WEB_TOOLS` defaults to `false` to avoid separate OpenRouter search charges. When a user submits an official HTTPS website URL, the server fetches that public page (following up to three HTTPS redirects, reading at most 3 MB of HTML) and up to three relevant linked pages on the same domain, preferring links about OAuth, scopes, or app review, then sends their excerpts to the model to draft a guide with citations. The model call is cut off after `RESEARCH_BUDGET_MS` (default 110 seconds, inside the hosted function's 120-second limit), so a slow free model returns a clear retry message instead of a silent failure. The app does not save the fetched page text. A name-only request remains an explicitly unverified draft. The server does not search the wider web in either mode unless the separately priced OpenRouter tools are enabled.
 
 ```sh
 npm run dev
@@ -39,12 +39,20 @@ Vercel usage can be subject to plan limits. OpenRouter’s `openrouter/free` mod
 ## What it includes
 
 - React 19, Vite 8, Tailwind CSS 4, and locally owned shadcn/ui-style components.
-- Prepared Google Drive, Slack, and Atlassian guides with setup estimates, approval caveats, blockers, handoffs, and source links.
+- Prepared guides for Google Drive, Slack, Atlassian, Linear, Notion, and Zoom with setup estimates, approval caveats, blockers, handoffs, and source links. The last three began as agent drafts and were desk-checked into the library (see below).
 - Search that opens prepared guides or starts generation for unfamiliar app names and supplied developer URLs.
 - Direct, bounded fetch of a submitted public HTTPS site and up to three same-domain documentation links; page excerpts are sent to OpenRouter for drafting but not saved by the app.
 - A versioned research prompt that anchors drafts to the agent-builder connection job and marks unknowns.
 - A server-side OpenRouter integration with input validation, request timeout, and a basic in-memory request limit.
 - URL-carried generated guides for share links without a database. Prepared guides use stable catalog IDs.
+
+## Names resolve through a built-in directory
+
+Typing an app name no longer has to produce an unsourced draft. The server ships a built-in directory (`data/app-directory.json`) of 109 well-known apps that offer OAuth to third-party apps (Google Workspace, Slack, Notion, Linear, Atlassian, GitHub, HubSpot, Zoom, Microsoft 365, Stripe Connect, Shopify and others), each mapped to its official OAuth or authentication documentation page (every URL was checked to return a public HTML page) and, where one exists, its Composio toolkit page. A name that matches an entry (by name, slug or alias; exact first, then unambiguous prefix or contains) is researched exactly like a pasted URL: the server fetches that page plus up to three same-site links, the guide cites them, and the guide records the resolution ("Resolved 'Linear' to linear.app from the built-in directory of 109 apps"). The directory is a curated static list, not a web search: unknown or ambiguous names (for example "google") still fall back to an explicitly unverified draft, and some major providers are absent because their documentation sites cannot be read without a browser (Salesforce, QuickBooks, Airtable, Xero) or serve non-HTML content to non-browser clients (Meta's Facebook, Instagram and Threads docs). Entries can go stale when providers move pages, so cited URLs should still be checked before relying on them.
+
+## From agent draft to library
+
+Prepared guides and generated guides are two ends of one loop. When a developer asks for an app we have not prepared, the research flow reads the official developer site and drafts a guide marked as an AI first pass with sources and open questions. We then desk-check that draft against the cited pages and the surrounding ones the bounded fetch could not reach (distribution, review, admin-approval rules, and Composio's managed-auth listing), correct or remove anything the docs do not support, add provider-stated review timing only where a page states it, and promote the result into the prepared library with a note that it was agent-generated and human-corrected. Linear, Notion, and Zoom entered the library this way; the [evidence review](work/EVIDENCE_REVIEW.md) records what the agent got right, what we changed, and what is still unverified for each, and those findings fed the v4 prompt so later drafts never leave effort, per-step time, or completion checks blank.
 
 ## Why this product fits Composio
 
@@ -52,11 +60,11 @@ Composio’s [Quickstart](https://docs.composio.dev/docs/quickstart) shows the d
 
 ## Limitations
 
-- Name-only generation does not perform live web search and remains an unverified draft. URL-based generation reads only the submitted site and a few relevant same-domain links; it cannot resolve an app name or discover sources across the wider web on its own.
+- Name-only generation does not perform live web search; names outside the built-in 109-app directory remain an unverified draft. URL-based generation reads only the submitted site and a few relevant same-domain links; it cannot resolve an app name or discover sources across the wider web on its own.
 - Enabling OpenRouter web search/fetch may incur separate charges. Model free status does not mean every tool is free.
 - OpenRouter free-model availability and request quotas can change. No paid use is required by this repository; check account usage before experimenting.
 - No OAuth app was registered and no provider approval was submitted.
-- The library is a small sample, not the full 100-app directory. Provider rules and effort estimates vary by use case; confirm current official documentation before launch.
+- The library is six verified guides, not the full 100-app directory. Provider rules and effort estimates vary by use case; confirm current official documentation before launch.
 - Guide share URLs include the complete generated guide. Long guides create long URLs, and any user-entered integration purpose included in a guide is visible to anyone with that link.
 
 ## Reference documents
@@ -65,6 +73,7 @@ Composio’s [Quickstart](https://docs.composio.dev/docs/quickstart) shows the d
 - [Technical architecture](work/TECHNICAL_ARCHITECTURE.md)
 - [Research prompt](server/prompts/oauth-guide.md)
 - [Evidence review](work/EVIDENCE_REVIEW.md)
+- [Real setup attempt: timing sheet](work/SETUP_ATTEMPT.md), the console walk-through used to replace desk estimates with measured time
 
 ## Sources reviewed
 

@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/[...path].js": {
-      "includeFiles": "data/guides.json,server/prompts/oauth-guide.md",
+      "includeFiles": "data/guides.json,data/app-directory.json,server/prompts/oauth-guide.md",
       "maxDuration": 120
     }
   }

@@ -1,4 +1,4 @@
-import type { Guide } from "./types";
+import type { DirectoryEntry, Guide } from "./types";
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const response = await fetch(url, { ...options, headers: { "Content-Type": "application/json", ...options?.headers } });
@@ -11,4 +11,5 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
 }
 export const getGuides = (query = "") => request<Guide[]>(`/api/apps?q=${encodeURIComponent(query)}`);
 export const getGuide = (id: string) => request<Guide>(`/api/guides/${encodeURIComponent(id)}`);
+export const searchDirectory = (query: string) => request<DirectoryEntry[]>(`/api/directory?q=${encodeURIComponent(query)}`);
 export const researchApp = (app: string, purpose: string, audience: string) => request<Guide>("/api/research", { method: "POST", body: JSON.stringify({ app, purpose, audience }) });

@@ -1,0 +1,1134 @@
+[
+  {
+    "name": "Amazon Seller Central",
+    "aliases": [
+      "sp-api",
+      "amazon selling partner"
+    ],
+    "slug": "amazon-sp-api",
+    "docsUrl": "https://developer-docs.amazon/sp-api/docs/authorizing-selling-partner-api-applications",
+    "authDocsNote": "Login with Amazon OAuth authorization for SP-API apps",
+    "composioToolkit": "https://docs.composio.dev/toolkits/amazon"
+  },
+  {
+    "name": "Asana",
+    "aliases": [
+      "asana.com"
+    ],
+    "slug": "asana",
+    "docsUrl": "https://developers.asana.com/docs/oauth",
+    "authDocsNote": "OAuth 2.0 authorization code with PKCE",
+    "composioToolkit": "https://docs.composio.dev/toolkits/asana"
+  },
+  {
+    "name": "Atlassian",
+    "aliases": [
+      "atlassian cloud",
+      "3lo"
+    ],
+    "slug": "atlassian",
+    "docsUrl": "https://developer.atlassian.com/cloud/oauth/getting-started/enabling-oauth-3lo/",
+    "authDocsNote": "OAuth 2.0 (3LO) apps created in the Atlassian developer console",
+    "composioToolkit": "https://docs.composio.dev/toolkits/atlassian"
+  },
+  {
+    "name": "Attio",
+    "aliases": [
+      "attio.com"
+    ],
+    "slug": "attio",
+    "docsUrl": "https://docs.attio.com/rest-api/tutorials/connect-an-app-through-oauth",
+    "authDocsNote": "OAuth 2.0 authorization code for public integrations",
+    "composioToolkit": "https://docs.composio.dev/toolkits/attio"
+  },
+  {
+    "name": "Auth0",
+    "aliases": [
+      "auth0.com"
+    ],
+    "slug": "auth0",
+    "docsUrl": "https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow",
+    "authDocsNote": "OAuth 2.0 / OIDC authorization code against an Auth0 tenant",
+    "composioToolkit": "https://docs.composio.dev/toolkits/auth0"
+  },
+  {
+    "name": "Azure DevOps",
+    "aliases": [
+      "ado",
+      "vsts",
+      "azure devops services"
+    ],
+    "slug": "azure-devops",
+    "docsUrl": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/oauth",
+    "authDocsNote": "Microsoft Entra OAuth recommended; legacy Azure DevOps OAuth being retired",
+    "composioToolkit": "https://docs.composio.dev/toolkits/azure_devops"
+  },
+  {
+    "name": "Basecamp",
+    "aliases": [
+      "basecamp.com",
+      "37signals"
+    ],
+    "slug": "basecamp",
+    "docsUrl": "https://github.com/basecamp/api/blob/master/sections/authentication.md",
+    "authDocsNote": "37signals Launchpad OAuth 2.0 (web server flow)",
+    "composioToolkit": "https://docs.composio.dev/toolkits/basecamp"
+  },
+  {
+    "name": "BigCommerce",
+    "aliases": [
+      "bigcommerce.com"
+    ],
+    "slug": "bigcommerce",
+    "docsUrl": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/auth",
+    "authDocsNote": "Single-click app OAuth flow with scopes",
+    "composioToolkit": "https://docs.composio.dev/toolkits/bigcommerce"
+  },
+  {
+    "name": "Bitbucket",
+    "aliases": [
+      "bitbucket cloud"
+    ],
+    "slug": "bitbucket",
+    "docsUrl": "https://developer.atlassian.com/cloud/bitbucket/rest/intro/",
+    "authDocsNote": "OAuth 2.0 authorization code via workspace OAuth consumers (see the OAuth 2.0 section of the REST intro)",
+    "composioToolkit": "https://docs.composio.dev/toolkits/bitbucket"
+  },
+  {
+    "name": "Bitly",
+    "aliases": [
+      "bit.ly"
+    ],
+    "slug": "bitly",
+    "docsUrl": "https://dev.bitly.com/docs/getting-started/authentication/",
+    "authDocsNote": "OAuth 2.0 authorization code or access token",
+    "composioToolkit": "https://docs.composio.dev/toolkits/bitly"
+  },
+  {
+    "name": "Box",
+    "aliases": [
+      "box.com"
+    ],
+    "slug": "box",
+    "docsUrl": "https://developer.box.com/guides/authentication/oauth2",
+    "authDocsNote": "OAuth 2.0 authorization code; Platform App authorized by admin",
+    "composioToolkit": "https://docs.composio.dev/toolkits/box"
+  },
+  {
+    "name": "Calendly",
+    "aliases": [
+      "calendly.com"
+    ],
+    "slug": "calendly",
+    "docsUrl": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "authDocsNote": "OAuth 2.0 authorization code (PKCE for native apps)",
+    "composioToolkit": "https://docs.composio.dev/toolkits/calendly"
+  },
+  {
+    "name": "Canva",
+    "aliases": [
+      "canva.com",
+      "canva connect"
+    ],
+    "slug": "canva",
+    "docsUrl": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+    "authDocsNote": "Canva Connect OAuth 2.0 authorization code with PKCE",
+    "composioToolkit": "https://docs.composio.dev/toolkits/canva"
+  },
+  {
+    "name": "ClickUp",
+    "aliases": [
+      "click up"
+    ],
+    "slug": "clickup",
+    "docsUrl": "https://developer.clickup.com/docs/authentication",
+    "authDocsNote": "OAuth 2.0 authorization code or personal API token",
+    "composioToolkit": "https://docs.composio.dev/toolkits/clickup"
+  },
+  {
+    "name": "Close",
+    "aliases": [
+      "close crm",
+      "close.com"
+    ],
+    "slug": "close",
+    "docsUrl": "https://developer.close.com/api/overview/oauth-authentication",
+    "authDocsNote": "OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/close"
+  },
+  {
+    "name": "Coinbase",
+    "aliases": [
+      "coinbase.com"
+    ],
+    "slug": "coinbase",
+    "docsUrl": "https://docs.cdp.coinbase.com/coinbase-app/oauth2-integration/integrations",
+    "authDocsNote": "OAuth 2.0 authorization code (Coinbase App / Sign in with Coinbase)",
+    "composioToolkit": "https://docs.composio.dev/toolkits/coinbase"
+  },
+  {
+    "name": "Confluence",
+    "aliases": [
+      "confluence cloud",
+      "atlassian confluence"
+    ],
+    "slug": "confluence",
+    "docsUrl": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+    "authDocsNote": "Atlassian OAuth 2.0 (3LO) authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/confluence"
+  },
+  {
+    "name": "Constant Contact",
+    "aliases": [
+      "constantcontact"
+    ],
+    "slug": "constant-contact",
+    "docsUrl": "https://developer.constantcontact.com/api_guide/auth_overview.html",
+    "authDocsNote": "OAuth 2.0 authorization code (PKCE optional)",
+    "composioToolkit": "https://docs.composio.dev/toolkits/constant_contact"
+  },
+  {
+    "name": "Databricks",
+    "aliases": [
+      "databricks.com"
+    ],
+    "slug": "databricks",
+    "docsUrl": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-u2m",
+    "authDocsNote": "OAuth user-to-machine (U2M) authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/databricks"
+  },
+  {
+    "name": "Datadog",
+    "aliases": [
+      "datadoghq"
+    ],
+    "slug": "datadog",
+    "docsUrl": "https://docs.datadoghq.com/extend/authorization/oauth2_in_datadog/",
+    "authDocsNote": "OAuth 2.0 authorization code with PKCE for integration apps",
+    "composioToolkit": "https://docs.composio.dev/toolkits/datadog"
+  },
+  {
+    "name": "Deel",
+    "aliases": [
+      "deel.com"
+    ],
+    "slug": "deel",
+    "docsUrl": "https://developer.deel.com/api/oauth",
+    "authDocsNote": "OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/deel"
+  },
+  {
+    "name": "Dialpad",
+    "aliases": [
+      "dialpad.com"
+    ],
+    "slug": "dialpad",
+    "docsUrl": "https://developers.dialpad.com/docs/oauth",
+    "authDocsNote": "OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/dialpad"
+  },
+  {
+    "name": "DigitalOcean",
+    "aliases": [
+      "digital ocean"
+    ],
+    "slug": "digitalocean",
+    "docsUrl": "https://docs.digitalocean.com/reference/api/oauth/",
+    "authDocsNote": "OAuth 2.0 authorization code via registered OAuth app",
+    "composioToolkit": null
+  },
+  {
+    "name": "Discord",
+    "aliases": [
+      "discord.com"
+    ],
+    "slug": "discord",
+    "docsUrl": "https://docs.discord.com/developers/topics/oauth2",
+    "authDocsNote": "OAuth 2.0 authorization code; bot scope installs a bot",
+    "composioToolkit": "https://docs.composio.dev/toolkits/discord"
+  },
+  {
+    "name": "DocuSign",
+    "aliases": [
+      "docusign.com"
+    ],
+    "slug": "docusign",
+    "docsUrl": "https://developers.docusign.com/platform/auth/authcode/",
+    "authDocsNote": "OAuth 2.0 authorization code grant; go-live review",
+    "composioToolkit": "https://docs.composio.dev/toolkits/docusign"
+  },
+  {
+    "name": "Dropbox",
+    "aliases": [
+      "dropbox.com"
+    ],
+    "slug": "dropbox",
+    "docsUrl": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+    "authDocsNote": "OAuth 2.0 authorization code with PKCE; production approval for >50 users",
+    "composioToolkit": "https://docs.composio.dev/toolkits/dropbox"
+  },
+  {
+    "name": "Dropbox Sign",
+    "aliases": [
+      "hellosign",
+      "dropbox sign api"
+    ],
+    "slug": "dropbox-sign",
+    "docsUrl": "https://developers.hellosign.com/docs/guides/o-auth/walkthrough",
+    "authDocsNote": "OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/dropbox_sign"
+  },
+  {
+    "name": "Etsy",
+    "aliases": [
+      "etsy.com"
+    ],
+    "slug": "etsy",
+    "docsUrl": "https://developers.etsy.com/documentation/essentials/authentication/",
+    "authDocsNote": "OAuth 2.0 authorization code with PKCE",
+    "composioToolkit": null
+  },
+  {
+    "name": "Eventbrite",
+    "aliases": [
+      "eventbrite.com"
+    ],
+    "slug": "eventbrite",
+    "docsUrl": "https://www.eventbrite.com/platform/new/api",
+    "authDocsNote": "OAuth 2.0 authorization code or private token",
+    "composioToolkit": "https://docs.composio.dev/toolkits/eventbrite"
+  },
+  {
+    "name": "Evernote",
+    "aliases": [
+      "evernote.com"
+    ],
+    "slug": "evernote",
+    "docsUrl": "https://dev.evernote.com/legacy/doc/articles/authentication",
+    "authDocsNote": "OAuth 1.0a; sandbox key then production activation",
+    "composioToolkit": null
+  },
+  {
+    "name": "Figma",
+    "aliases": [
+      "figma.com"
+    ],
+    "slug": "figma",
+    "docsUrl": "https://developers.figma.com/docs/rest-api/authentication/",
+    "authDocsNote": "OAuth 2.0 authorization code; scopes per API area",
+    "composioToolkit": "https://docs.composio.dev/toolkits/figma"
+  },
+  {
+    "name": "Fitbit",
+    "aliases": [
+      "fitbit.com"
+    ],
+    "slug": "fitbit",
+    "docsUrl": "https://dev.fitbit.com/build/reference/web-api/developer-guide/authorization/",
+    "authDocsNote": "OAuth 2.0 authorization code with PKCE",
+    "composioToolkit": "https://docs.composio.dev/toolkits/fitbit"
+  },
+  {
+    "name": "FreshBooks",
+    "aliases": [
+      "freshbooks.com"
+    ],
+    "slug": "freshbooks",
+    "docsUrl": "https://www.freshbooks.com/api/authentication",
+    "authDocsNote": "OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/freshbooks"
+  },
+  {
+    "name": "Front",
+    "aliases": [
+      "frontapp"
+    ],
+    "slug": "front",
+    "docsUrl": "https://dev.frontapp.com/docs/oauth",
+    "authDocsNote": "OAuth 2.0 authorization code for public apps",
+    "composioToolkit": "https://docs.composio.dev/toolkits/front"
+  },
+  {
+    "name": "GitHub",
+    "aliases": [
+      "github.com",
+      "gh"
+    ],
+    "slug": "github",
+    "docsUrl": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+    "authDocsNote": "OAuth Apps or GitHub Apps (user-to-server) via web application flow",
+    "composioToolkit": "https://docs.composio.dev/toolkits/github"
+  },
+  {
+    "name": "GitLab",
+    "aliases": [
+      "gitlab.com"
+    ],
+    "slug": "gitlab",
+    "docsUrl": "https://docs.gitlab.com/api/oauth2/",
+    "authDocsNote": "OAuth 2.0 authorization code with PKCE",
+    "composioToolkit": "https://docs.composio.dev/toolkits/gitlab"
+  },
+  {
+    "name": "Gmail",
+    "aliases": [
+      "google mail",
+      "gmail api"
+    ],
+    "slug": "gmail",
+    "docsUrl": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+    "authDocsNote": "Google OAuth 2.0 authorization code; restricted scopes need Google verification/CASA",
+    "composioToolkit": "https://docs.composio.dev/toolkits/gmail"
+  },
+  {
+    "name": "Google Ads",
+    "aliases": [
+      "adwords"
+    ],
+    "slug": "google-ads",
+    "docsUrl": "https://developers.google.com/google-ads/api/docs/oauth/overview",
+    "authDocsNote": "Google OAuth 2.0 plus a developer token",
+    "composioToolkit": "https://docs.composio.dev/toolkits/googleads"
+  },
+  {
+    "name": "Google Calendar",
+    "aliases": [
+      "gcal",
+      "calendar"
+    ],
+    "slug": "google-calendar",
+    "docsUrl": "https://developers.google.com/workspace/calendar/api/auth",
+    "authDocsNote": "Google OAuth 2.0 authorization code; calendar scopes are sensitive",
+    "composioToolkit": "https://docs.composio.dev/toolkits/googlecalendar"
+  },
+  {
+    "name": "Google Chat",
+    "aliases": [
+      "gchat"
+    ],
+    "slug": "google-chat",
+    "docsUrl": "https://developers.google.com/workspace/chat/authenticate-authorize",
+    "authDocsNote": "Google OAuth 2.0 (user auth) or service account app auth",
+    "composioToolkit": "https://docs.composio.dev/toolkits/google_chat"
+  },
+  {
+    "name": "Google Docs",
+    "aliases": [
+      "docs",
+      "gdocs"
+    ],
+    "slug": "google-docs",
+    "docsUrl": "https://developers.google.com/workspace/docs/api/auth",
+    "authDocsNote": "Google OAuth 2.0; documents scopes are sensitive",
+    "composioToolkit": "https://docs.composio.dev/toolkits/googledocs"
+  },
+  {
+    "name": "Google Drive",
+    "aliases": [
+      "drive",
+      "gdrive",
+      "google-drive"
+    ],
+    "slug": "google-drive",
+    "docsUrl": "https://developers.google.com/workspace/drive/api/guides/api-specific-auth",
+    "authDocsNote": "Google OAuth 2.0; sensitive/restricted Drive scopes need verification",
+    "composioToolkit": "https://docs.composio.dev/toolkits/googledrive"
+  },
+  {
+    "name": "Google Sheets",
+    "aliases": [
+      "sheets",
+      "gsheets"
+    ],
+    "slug": "google-sheets",
+    "docsUrl": "https://developers.google.com/workspace/sheets/api/scopes",
+    "authDocsNote": "Google OAuth 2.0; spreadsheets scopes are sensitive",
+    "composioToolkit": "https://docs.composio.dev/toolkits/googlesheets"
+  },
+  {
+    "name": "Google Slides",
+    "aliases": [
+      "slides"
+    ],
+    "slug": "google-slides",
+    "docsUrl": "https://developers.google.com/workspace/slides/api/scopes",
+    "authDocsNote": "Google OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/googleslides"
+  },
+  {
+    "name": "Google Tasks",
+    "aliases": [
+      "tasks"
+    ],
+    "slug": "google-tasks",
+    "docsUrl": "https://developers.google.com/workspace/tasks/auth",
+    "authDocsNote": "Google OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/googletasks"
+  },
+  {
+    "name": "Gusto",
+    "aliases": [
+      "gusto.com"
+    ],
+    "slug": "gusto",
+    "docsUrl": "https://docs.gusto.com/app-integrations/docs/oauth2",
+    "authDocsNote": "OAuth 2.0 authorization code; sandbox then production approval",
+    "composioToolkit": "https://docs.composio.dev/toolkits/gusto"
+  },
+  {
+    "name": "Harvest",
+    "aliases": [
+      "getharvest"
+    ],
+    "slug": "harvest",
+    "docsUrl": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/",
+    "authDocsNote": "OAuth 2.0 authorization code or personal access tokens",
+    "composioToolkit": "https://docs.composio.dev/toolkits/harvest"
+  },
+  {
+    "name": "Help Scout",
+    "aliases": [
+      "helpscout"
+    ],
+    "slug": "help-scout",
+    "docsUrl": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+    "authDocsNote": "OAuth 2.0 authorization code or client credentials",
+    "composioToolkit": "https://docs.composio.dev/toolkits/help_scout"
+  },
+  {
+    "name": "Heroku",
+    "aliases": [
+      "heroku.com"
+    ],
+    "slug": "heroku",
+    "docsUrl": "https://devcenter.heroku.com/articles/oauth",
+    "authDocsNote": "OAuth 2.0 authorization code via Heroku Platform API clients",
+    "composioToolkit": null
+  },
+  {
+    "name": "HubSpot",
+    "aliases": [
+      "hubspot crm"
+    ],
+    "slug": "hubspot",
+    "docsUrl": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/working-with-oauth",
+    "authDocsNote": "OAuth 2.0 authorization code for public apps; private apps use access tokens",
+    "composioToolkit": "https://docs.composio.dev/toolkits/hubspot"
+  },
+  {
+    "name": "Intercom",
+    "aliases": [
+      "intercom.com"
+    ],
+    "slug": "intercom",
+    "docsUrl": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+    "authDocsNote": "OAuth 2.0 authorization code for public apps",
+    "composioToolkit": "https://docs.composio.dev/toolkits/intercom"
+  },
+  {
+    "name": "Jira",
+    "aliases": [
+      "jira cloud",
+      "atlassian jira",
+      "jira software"
+    ],
+    "slug": "jira",
+    "docsUrl": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+    "authDocsNote": "Atlassian OAuth 2.0 (3LO) authorization code with granular scopes",
+    "composioToolkit": "https://docs.composio.dev/toolkits/jira"
+  },
+  {
+    "name": "Klaviyo",
+    "aliases": [
+      "klaviyo.com"
+    ],
+    "slug": "klaviyo",
+    "docsUrl": "https://developers.klaviyo.com/en/docs/set_up_oauth",
+    "authDocsNote": "OAuth 2.0 authorization code with PKCE for public integrations",
+    "composioToolkit": "https://docs.composio.dev/toolkits/klaviyo"
+  },
+  {
+    "name": "Lever",
+    "aliases": [
+      "lever.co"
+    ],
+    "slug": "lever",
+    "docsUrl": "https://hire.lever.co/developer/documentation",
+    "authDocsNote": "OAuth 2.0 authorization code for partner integrations",
+    "composioToolkit": "https://docs.composio.dev/toolkits/lever"
+  },
+  {
+    "name": "Linear",
+    "aliases": [
+      "linear.app"
+    ],
+    "slug": "linear",
+    "docsUrl": "https://linear.app/developers/oauth-2-0-authentication",
+    "authDocsNote": "OAuth 2.0 authorization code; actor=app or user",
+    "composioToolkit": "https://docs.composio.dev/toolkits/linear"
+  },
+  {
+    "name": "LinkedIn",
+    "aliases": [
+      "linkedin.com"
+    ],
+    "slug": "linkedin",
+    "docsUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+    "authDocsNote": "OAuth 2.0 3-legged flow; most products need partner approval",
+    "composioToolkit": "https://docs.composio.dev/toolkits/linkedin"
+  },
+  {
+    "name": "Lucidchart",
+    "aliases": [
+      "lucid",
+      "lucid.co"
+    ],
+    "slug": "lucidchart",
+    "docsUrl": "https://developer.lucid.co/docs/oauth-20-client-creation",
+    "authDocsNote": "OAuth 2.0 authorization code for Lucid REST API",
+    "composioToolkit": null
+  },
+  {
+    "name": "Mailchimp",
+    "aliases": [
+      "mail chimp"
+    ],
+    "slug": "mailchimp",
+    "docsUrl": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+    "authDocsNote": "OAuth 2.0 authorization code; data center prefix from metadata",
+    "composioToolkit": "https://docs.composio.dev/toolkits/mailchimp"
+  },
+  {
+    "name": "Microsoft 365",
+    "aliases": [
+      "office 365",
+      "microsoft graph",
+      "entra",
+      "azure ad",
+      "m365"
+    ],
+    "slug": "microsoft-365",
+    "docsUrl": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+    "authDocsNote": "Microsoft identity platform OAuth 2.0 authorization code; admin consent for some Graph scopes",
+    "composioToolkit": "https://docs.composio.dev/toolkits/microsoft_365"
+  },
+  {
+    "name": "Microsoft Dynamics 365",
+    "aliases": [
+      "dynamics 365",
+      "dynamics crm"
+    ],
+    "slug": "dynamics-365",
+    "docsUrl": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/authenticate-oauth",
+    "authDocsNote": "Microsoft identity platform OAuth 2.0 against Dataverse",
+    "composioToolkit": "https://docs.composio.dev/toolkits/dynamics365"
+  },
+  {
+    "name": "Microsoft Outlook",
+    "aliases": [
+      "outlook",
+      "outlook mail",
+      "outlook calendar"
+    ],
+    "slug": "outlook",
+    "docsUrl": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+    "authDocsNote": "Microsoft identity platform delegated permissions (Mail.*, Calendars.*) via Graph",
+    "composioToolkit": "https://docs.composio.dev/toolkits/outlook"
+  },
+  {
+    "name": "Microsoft Teams",
+    "aliases": [
+      "teams",
+      "ms teams"
+    ],
+    "slug": "microsoft-teams",
+    "docsUrl": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+    "authDocsNote": "Microsoft identity platform delegated Graph permissions; Teams admin consent common",
+    "composioToolkit": "https://docs.composio.dev/toolkits/microsoft_teams"
+  },
+  {
+    "name": "Miro",
+    "aliases": [
+      "miro.com"
+    ],
+    "slug": "miro",
+    "docsUrl": "https://developers.miro.com/docs/getting-started-with-oauth",
+    "authDocsNote": "OAuth 2.0 authorization code; team-level installation",
+    "composioToolkit": "https://docs.composio.dev/toolkits/miro"
+  },
+  {
+    "name": "Monday.com",
+    "aliases": [
+      "monday",
+      "monday work os"
+    ],
+    "slug": "monday",
+    "docsUrl": "https://developer.monday.com/apps/docs/oauth",
+    "authDocsNote": "OAuth 2.0 authorization code for monday apps",
+    "composioToolkit": "https://docs.composio.dev/toolkits/monday"
+  },
+  {
+    "name": "Mural",
+    "aliases": [
+      "mural.co"
+    ],
+    "slug": "mural",
+    "docsUrl": "https://developers.mural.co/public/docs/oauth",
+    "authDocsNote": "OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/mural"
+  },
+  {
+    "name": "Netlify",
+    "aliases": [
+      "netlify.com"
+    ],
+    "slug": "netlify",
+    "docsUrl": "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/",
+    "authDocsNote": "OAuth 2.0 authorization code via a Netlify OAuth application",
+    "composioToolkit": null
+  },
+  {
+    "name": "Notion",
+    "aliases": [
+      "notion.so",
+      "notion api"
+    ],
+    "slug": "notion",
+    "docsUrl": "https://developers.notion.com/guides/authorization/overview",
+    "authDocsNote": "OAuth 2.0 public integrations; internal integrations use a token instead",
+    "composioToolkit": "https://docs.composio.dev/toolkits/notion"
+  },
+  {
+    "name": "Okta",
+    "aliases": [
+      "okta.com"
+    ],
+    "slug": "okta",
+    "docsUrl": "https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/",
+    "authDocsNote": "OAuth 2.0 / OIDC authorization code against an Okta org",
+    "composioToolkit": null
+  },
+  {
+    "name": "OneDrive",
+    "aliases": [
+      "microsoft onedrive",
+      "one drive"
+    ],
+    "slug": "onedrive",
+    "docsUrl": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+    "authDocsNote": "Microsoft identity platform OAuth 2.0 via Graph Files.* scopes",
+    "composioToolkit": "https://docs.composio.dev/toolkits/one_drive"
+  },
+  {
+    "name": "Oura",
+    "aliases": [
+      "oura ring"
+    ],
+    "slug": "oura",
+    "docsUrl": "https://cloud.ouraring.com/docs/authentication",
+    "authDocsNote": "OAuth 2.0 authorization code or personal access token",
+    "composioToolkit": null
+  },
+  {
+    "name": "PagerDuty",
+    "aliases": [
+      "pagerduty.com"
+    ],
+    "slug": "pagerduty",
+    "docsUrl": "https://docs.pagerduty.com/developer/oauth-functionality",
+    "authDocsNote": "OAuth 2.0 authorization code (PKCE) via a registered app",
+    "composioToolkit": "https://docs.composio.dev/toolkits/pagerduty"
+  },
+  {
+    "name": "PandaDoc",
+    "aliases": [
+      "pandadoc.com"
+    ],
+    "slug": "pandadoc",
+    "docsUrl": "https://developers.pandadoc.com/reference/authentication-process",
+    "authDocsNote": "OAuth 2.0 authorization code or API key",
+    "composioToolkit": "https://docs.composio.dev/toolkits/pandadoc"
+  },
+  {
+    "name": "PayPal",
+    "aliases": [
+      "paypal.com",
+      "log in with paypal"
+    ],
+    "slug": "paypal",
+    "docsUrl": "https://developer.paypal.com/log-in/how-it-works",
+    "authDocsNote": "Log in with PayPal (OpenID Connect) for user identity; REST API uses client credentials",
+    "composioToolkit": "https://docs.composio.dev/toolkits/paypal"
+  },
+  {
+    "name": "Pinterest",
+    "aliases": [
+      "pinterest.com"
+    ],
+    "slug": "pinterest",
+    "docsUrl": "https://developers.pinterest.com/docs/getting-started/set-up-authentication-and-authorization",
+    "authDocsNote": "OAuth 2.0 authorization code; trial vs standard access",
+    "composioToolkit": "https://docs.composio.dev/toolkits/pinterest"
+  },
+  {
+    "name": "Pipedrive",
+    "aliases": [
+      "pipedrive.com"
+    ],
+    "slug": "pipedrive",
+    "docsUrl": "https://pipedrive.readme.io/docs/marketplace-oauth-authorization",
+    "authDocsNote": "OAuth 2.0 authorization code via Marketplace apps",
+    "composioToolkit": "https://docs.composio.dev/toolkits/pipedrive"
+  },
+  {
+    "name": "Ramp",
+    "aliases": [
+      "ramp.com"
+    ],
+    "slug": "ramp",
+    "docsUrl": "https://docs.ramp.com/developer-api/v1/authorization",
+    "authDocsNote": "OAuth 2.0 authorization code or client credentials",
+    "composioToolkit": "https://docs.composio.dev/toolkits/ramp"
+  },
+  {
+    "name": "Reddit",
+    "aliases": [
+      "reddit.com"
+    ],
+    "slug": "reddit",
+    "docsUrl": "https://github.com/reddit-archive/reddit/wiki/OAuth2",
+    "authDocsNote": "OAuth 2.0 authorization code; app type set in Reddit app prefs",
+    "composioToolkit": "https://docs.composio.dev/toolkits/reddit"
+  },
+  {
+    "name": "RingCentral",
+    "aliases": [
+      "ringcentral.com"
+    ],
+    "slug": "ringcentral",
+    "docsUrl": "https://developers.ringcentral.com/guide/authentication/auth-code-flow",
+    "authDocsNote": "OAuth 2.0 authorization code (PKCE supported)",
+    "composioToolkit": null
+  },
+  {
+    "name": "Sentry",
+    "aliases": [
+      "sentry.io"
+    ],
+    "slug": "sentry",
+    "docsUrl": "https://docs.sentry.io/integrations/integration-platform/public-integration/",
+    "authDocsNote": "Integration Platform public integrations with OAuth 2.0",
+    "composioToolkit": "https://docs.composio.dev/toolkits/sentry"
+  },
+  {
+    "name": "SharePoint",
+    "aliases": [
+      "microsoft sharepoint"
+    ],
+    "slug": "sharepoint",
+    "docsUrl": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+    "authDocsNote": "Microsoft identity platform delegated Graph permissions (Sites.*)",
+    "composioToolkit": null
+  },
+  {
+    "name": "Shopify",
+    "aliases": [
+      "shopify.com"
+    ],
+    "slug": "shopify",
+    "docsUrl": "https://shopify.dev/docs/apps/build/authentication-authorization",
+    "authDocsNote": "Shopify app OAuth (authorization code / token exchange) with access scopes",
+    "composioToolkit": "https://docs.composio.dev/toolkits/shopify"
+  },
+  {
+    "name": "Slack",
+    "aliases": [
+      "slack api",
+      "slack.com"
+    ],
+    "slug": "slack",
+    "docsUrl": "https://docs.slack.dev/authentication/installing-with-oauth/",
+    "authDocsNote": "OAuth V2 authorization code; bot and user token scopes; Marketplace review for public distribution",
+    "composioToolkit": "https://docs.composio.dev/toolkits/slack"
+  },
+  {
+    "name": "Smartsheet",
+    "aliases": [
+      "smartsheet.com"
+    ],
+    "slug": "smartsheet",
+    "docsUrl": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+    "authDocsNote": "OAuth 2.0 authorization code for third-party apps",
+    "composioToolkit": "https://docs.composio.dev/toolkits/smartsheet"
+  },
+  {
+    "name": "Snapchat",
+    "aliases": [
+      "snap",
+      "snap kit"
+    ],
+    "slug": "snapchat",
+    "docsUrl": "https://developers.snap.com/marketing-api/Ads-API/authentication",
+    "authDocsNote": "OAuth 2.0 authorization code for Marketing API; Login Kit for identity",
+    "composioToolkit": "https://docs.composio.dev/toolkits/snapchat"
+  },
+  {
+    "name": "Snowflake",
+    "aliases": [
+      "snowflake.com"
+    ],
+    "slug": "snowflake",
+    "docsUrl": "https://docs.snowflake.com/en/user-guide/oauth-custom",
+    "authDocsNote": "Snowflake OAuth (custom clients) authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/snowflake"
+  },
+  {
+    "name": "Spotify",
+    "aliases": [
+      "spotify.com"
+    ],
+    "slug": "spotify",
+    "docsUrl": "https://developer.spotify.com/documentation/web-api/tutorials/code-flow",
+    "authDocsNote": "OAuth 2.0 authorization code (PKCE recommended); dev mode limits users",
+    "composioToolkit": "https://docs.composio.dev/toolkits/spotify"
+  },
+  {
+    "name": "Square",
+    "aliases": [
+      "squareup",
+      "square payments"
+    ],
+    "slug": "square",
+    "docsUrl": "https://developer.squareup.com/docs/oauth-api/overview",
+    "authDocsNote": "OAuth 2.0 authorization code with permissions scopes",
+    "composioToolkit": "https://docs.composio.dev/toolkits/square"
+  },
+  {
+    "name": "Squarespace",
+    "aliases": [
+      "squarespace.com"
+    ],
+    "slug": "squarespace",
+    "docsUrl": "https://developers.squarespace.com/commerce-apis/oauth",
+    "authDocsNote": "OAuth 2.0 authorization code for Squarespace apps",
+    "composioToolkit": "https://docs.composio.dev/toolkits/squarespace"
+  },
+  {
+    "name": "Strava",
+    "aliases": [
+      "strava.com"
+    ],
+    "slug": "strava",
+    "docsUrl": "https://developers.strava.com/docs/authentication/",
+    "authDocsNote": "OAuth 2.0 authorization code; athlete limit until approved",
+    "composioToolkit": "https://docs.composio.dev/toolkits/strava"
+  },
+  {
+    "name": "Stripe",
+    "aliases": [
+      "stripe connect",
+      "stripe.com"
+    ],
+    "slug": "stripe",
+    "docsUrl": "https://docs.stripe.com/connect/oauth-reference",
+    "authDocsNote": "Stripe Connect OAuth for connected accounts; direct API uses secret keys",
+    "composioToolkit": "https://docs.composio.dev/toolkits/stripe"
+  },
+  {
+    "name": "Supabase",
+    "aliases": [
+      "supabase.com"
+    ],
+    "slug": "supabase",
+    "docsUrl": "https://supabase.com/docs/guides/integrations/build-a-supabase-integration",
+    "authDocsNote": "OAuth 2.0 authorization code with PKCE for Supabase integrations",
+    "composioToolkit": "https://docs.composio.dev/toolkits/supabase"
+  },
+  {
+    "name": "Todoist",
+    "aliases": [
+      "todoist.com"
+    ],
+    "slug": "todoist",
+    "docsUrl": "https://developer.todoist.com/api/v1/",
+    "authDocsNote": "OAuth 2.0 authorization code (Authorization section of the API reference)",
+    "composioToolkit": "https://docs.composio.dev/toolkits/todoist"
+  },
+  {
+    "name": "Trello",
+    "aliases": [
+      "trello api"
+    ],
+    "slug": "trello",
+    "docsUrl": "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/",
+    "authDocsNote": "Legacy OAuth 1.0a plus a simplified authorize route; API key per Power-Up",
+    "composioToolkit": "https://docs.composio.dev/toolkits/trello"
+  },
+  {
+    "name": "Twitch",
+    "aliases": [
+      "twitch.tv"
+    ],
+    "slug": "twitch",
+    "docsUrl": "https://dev.twitch.tv/docs/authentication/",
+    "authDocsNote": "OAuth 2.0 authorization code / implicit; scopes per API",
+    "composioToolkit": "https://docs.composio.dev/toolkits/twitch"
+  },
+  {
+    "name": "Typeform",
+    "aliases": [
+      "typeform.com"
+    ],
+    "slug": "typeform",
+    "docsUrl": "https://www.typeform.com/developers/get-started/applications/",
+    "authDocsNote": "OAuth 2.0 authorization code; personal tokens for internal use",
+    "composioToolkit": "https://docs.composio.dev/toolkits/typeform"
+  },
+  {
+    "name": "Vercel",
+    "aliases": [
+      "vercel.com"
+    ],
+    "slug": "vercel",
+    "docsUrl": "https://vercel.com/docs/integrations/create-integration",
+    "authDocsNote": "Vercel Marketplace integrations use OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/vercel"
+  },
+  {
+    "name": "Webex",
+    "aliases": [
+      "cisco webex"
+    ],
+    "slug": "webex",
+    "docsUrl": "https://developer.webex.com/messaging/docs/integrations",
+    "authDocsNote": "Webex integrations use OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/webex"
+  },
+  {
+    "name": "Webflow",
+    "aliases": [
+      "webflow.com"
+    ],
+    "slug": "webflow",
+    "docsUrl": "https://developers.webflow.com/data/reference/oauth-app",
+    "authDocsNote": "OAuth 2.0 authorization code for Data Client apps",
+    "composioToolkit": "https://docs.composio.dev/toolkits/webflow"
+  },
+  {
+    "name": "Withings",
+    "aliases": [
+      "withings.com"
+    ],
+    "slug": "withings",
+    "docsUrl": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-web-flow/",
+    "authDocsNote": "OAuth 2.0 authorization code",
+    "composioToolkit": null
+  },
+  {
+    "name": "Wix",
+    "aliases": [
+      "wix.com"
+    ],
+    "slug": "wix",
+    "docsUrl": "https://dev.wix.com/docs/build-apps/develop-your-app/auth/about-authentication",
+    "authDocsNote": "Wix app OAuth (authorization code)",
+    "composioToolkit": "https://docs.composio.dev/toolkits/wix"
+  },
+  {
+    "name": "WordPress.com",
+    "aliases": [
+      "wordpress",
+      "wpcom"
+    ],
+    "slug": "wordpress",
+    "docsUrl": "https://developer.wordpress.com/docs/api/oauth2/",
+    "authDocsNote": "OAuth 2.0 authorization code for WordPress.com and Jetpack sites",
+    "composioToolkit": null
+  },
+  {
+    "name": "Workable",
+    "aliases": [
+      "workable.com"
+    ],
+    "slug": "workable",
+    "docsUrl": "https://workable.readme.io/page/oauth",
+    "authDocsNote": "OAuth 2.0 authorization code for partner integrations",
+    "composioToolkit": "https://docs.composio.dev/toolkits/workable"
+  },
+  {
+    "name": "Wrike",
+    "aliases": [
+      "wrike.com"
+    ],
+    "slug": "wrike",
+    "docsUrl": "https://developers.wrike.com/docs/oauth-20-authorization",
+    "authDocsNote": "OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/wrike"
+  },
+  {
+    "name": "X (Twitter)",
+    "aliases": [
+      "twitter",
+      "x.com",
+      "x api"
+    ],
+    "slug": "twitter",
+    "docsUrl": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+    "authDocsNote": "OAuth 2.0 authorization code with PKCE (user context)",
+    "composioToolkit": "https://docs.composio.dev/toolkits/twitter"
+  },
+  {
+    "name": "YouTube",
+    "aliases": [
+      "youtube data api",
+      "yt"
+    ],
+    "slug": "youtube",
+    "docsUrl": "https://developers.google.com/youtube/data/guides/authentication",
+    "authDocsNote": "Google OAuth 2.0 authorization code; YouTube scopes need verification plus quota review",
+    "composioToolkit": "https://docs.composio.dev/toolkits/youtube"
+  },
+  {
+    "name": "Zendesk",
+    "aliases": [
+      "zendesk support",
+      "zendesk.com"
+    ],
+    "slug": "zendesk",
+    "docsUrl": "https://developer.zendesk.com/documentation/authentication/using-oauth-to-authenticate-zendesk-api-requests-in-a-web-app/",
+    "authDocsNote": "OAuth 2.0 authorization code; global OAuth clients for multi-subdomain apps",
+    "composioToolkit": "https://docs.composio.dev/toolkits/zendesk"
+  },
+  {
+    "name": "Zoho Books",
+    "aliases": [
+      "zohobooks"
+    ],
+    "slug": "zoho-books",
+    "docsUrl": "https://www.zoho.com/books/api/v3/oauth/",
+    "authDocsNote": "Zoho OAuth 2.0 authorization code",
+    "composioToolkit": "https://docs.composio.dev/toolkits/zoho_books"
+  },
+  {
+    "name": "Zoho CRM",
+    "aliases": [
+      "zoho",
+      "zohocrm"
+    ],
+    "slug": "zoho-crm",
+    "docsUrl": "https://www.zoho.com/crm/developer/docs/api/v7/oauth-overview.html",
+    "authDocsNote": "Zoho OAuth 2.0 authorization code; data-center specific accounts URLs",
+    "composioToolkit": "https://docs.composio.dev/toolkits/zoho"
+  },
+  {
+    "name": "Zoom",
+    "aliases": [
+      "zoom.us",
+      "zoom meetings"
+    ],
+    "slug": "zoom",
+    "docsUrl": "https://developers.zoom.us/docs/integrations/oauth/",
+    "authDocsNote": "OAuth 2.0 user-level or account-level apps; Marketplace review for publishing",
+    "composioToolkit": "https://docs.composio.dev/toolkits/zoom"
+  }
+]

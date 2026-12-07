@@ -266,5 +266,497 @@
       "The exact sharing and approval path depends on your product, audience, and current Atlassian account settings. No Developer Console app was created.",
       "Atlassian does not state a review duration in the cited setup guidance."
     ]
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "short": "Linear",
+    "mark": "L",
+    "color": "generated",
+    "category": "Work management",
+    "level": "Low effort",
+    "tone": "low",
+    "active": "1–2 hrs",
+    "wait": "None to use OAuth; directory listing: not stated by provider",
+    "effort": "Low–medium",
+    "description": "App creation is a short form. The real decisions are actor=user vs actor=app, which scopes to request in the authorize URL, and whether other workspaces may install.",
+    "managed": "Composio lists a managed OAuth app for the Linear toolkit (OAUTH2, plus API_KEY for personal lin_api_ keys). Its default auth config requests read, write, issues:create, and comments:create. Create your own app only if you need actor=app agent identity, other scopes, or your own name on the consent screen.",
+    "effortBasis": "Planning range for about six console/code steps: one app form, redirect URIs and grant types, a scope list in the authorize URL, the actor choice, one PKCE test, and optional public distribution. No provider verification is needed to use OAuth. Add 1–2 hrs of asset work only if you submit to the integration directory.",
+    "steps": [
+      {
+        "title": "Check managed auth and pick the actor model",
+        "detail": "Confirm the Composio Linear toolkit covers your actions with its managed OAuth app. If you still need your own app, decide whether tokens act as the authorizing user (default, actor=user) or as the app (actor=app, which Linear recommends for agents and service accounts). An actor=app install needs workspace admin permissions and cannot also request the admin scope.",
+        "time": "15–30 min",
+        "owner": "shared",
+        "doneWhen": "You have written down managed vs custom and actor=user vs actor=app, with the reason.",
+        "sourceIds": [
+          "source-7",
+          "source-2",
+          "source-4"
+        ]
+      },
+      {
+        "title": "Create the OAuth application",
+        "detail": "In a workspace you control (Linear suggests a dedicated one, since every admin there can manage the app), open Settings > Administration > API, which requires admin permissions, or go straight to linear.app/settings/api/applications/new. Enter the app name, developer name, client URI, icon, and 1–32 exact redirect URIs. Leave distribution private while building; public lets other workspaces install. Copy the client ID and secret.",
+        "time": "10–20 min",
+        "owner": "developer",
+        "doneWhen": "The app appears under Applications with a client ID and secret, and each redirect URI matches your callback exactly.",
+        "sourceIds": [
+          "source-1",
+          "source-3",
+          "source-8"
+        ]
+      },
+      {
+        "title": "Choose grant types and scopes",
+        "detail": "Authorization code is always on and returns a 24-hour access token plus a 30-day refresh token. Enable client credentials on the app only if you need app-actor tokens with no user present (30-day token, no refresh). Scopes are not stored on the app: request them comma-separated in the authorize URL, for example read,write,issues:create,comments:create. Request admin only with actor=user and only when needed; app:mentionable, app:assignable, customer:* and initiative:* are app-actor only.",
+        "time": "15–30 min",
+        "owner": "shared",
+        "doneWhen": "Every scope in your authorize URL maps to a feature, and client credentials is enabled only if you will use it.",
+        "sourceIds": [
+          "source-1",
+          "source-4"
+        ]
+      },
+      {
+        "title": "Run the authorization code flow with PKCE",
+        "detail": "Send the user to https://linear.app/oauth/authorize with client_id, redirect_uri, response_type=code, scope, state, optional actor=app, and code_challenge with code_challenge_method=S256. Exchange the code at POST https://api.linear.app/oauth/token (include code_verifier), then store the access and refresh token pair with the per-workspace viewer { id }. With actor=app, issueCreate and commentCreate accept createAsUser and displayIconUrl to show who acted.",
+        "time": "30–60 min",
+        "owner": "agent",
+        "doneWhen": "A test token answers a viewer query and an issueCreate mutation succeeds with the expected actor shown in Linear.",
+        "sourceIds": [
+          "source-1",
+          "source-2",
+          "source-4"
+        ]
+      },
+      {
+        "title": "Plan distribution and admin approval",
+        "detail": "Set distribution to public only when other workspaces should install. Admins on paid plans can turn on Third-Party App Approvals, so a member may see a request-approval screen instead of a consent screen. For discoverability, submit to Linear's integration directory with icons and 1–3 showcase images; Linear says it generally does not accept scripts or hobbyist apps, and states no review timing.",
+        "time": "15–30 min active",
+        "owner": "developer",
+        "doneWhen": "Distribution matches your audience and you know whether a directory submission is in scope.",
+        "sourceIds": [
+          "source-3",
+          "source-6",
+          "source-5"
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "symptom": "Redirect URI mismatch or PKCE error at the callback?",
+        "nextAction": "Compare scheme, host, path, and trailing slash with the saved redirect URIs, and send both code_challenge (S256) in the authorize request and code_verifier in the token request.",
+        "sourceIds": [
+          "source-1"
+        ]
+      },
+      {
+        "symptom": "Changed scopes but the existing installation still has the old ones?",
+        "nextAction": "Repeat the authorization with update_scopes_on_existing_token=true listing all old and new scopes, then store the new token pair. To remove scopes, revoke and authorize again with the smaller set.",
+        "sourceIds": [
+          "source-2"
+        ]
+      },
+      {
+        "symptom": "Install blocked or pending in a customer workspace?",
+        "nextAction": "actor=app installs need a workspace admin. On paid plans an admin may require Third-Party App Approvals; ask the member to submit the approval request or contact the admin directly.",
+        "sourceIds": [
+          "source-4",
+          "source-6"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "source-1",
+        "title": "Linear OAuth 2.0 authentication",
+        "url": "https://linear.app/developers/oauth-2-0-authentication",
+        "publisher": "linear.app",
+        "evidence": "App form URL, authorize/token/revoke endpoints, comma-separated scopes including issues:create, PKCE, actor parameter, 24-hour access and 30-day refresh tokens, app-actor-only client credentials."
+      },
+      {
+        "id": "source-2",
+        "title": "Linear OAuth actor authorization",
+        "url": "https://linear.app/developers/oauth-actor-authorization",
+        "publisher": "linear.app",
+        "evidence": "actor=user vs actor=app, createAsUser/displayIconUrl on issueCreate and commentCreate, and update_scopes_on_existing_token for scope changes."
+      },
+      {
+        "id": "source-3",
+        "title": "Linear OAuth app manifests",
+        "url": "https://linear.app/developers/oauth-app-manifests",
+        "publisher": "linear.app",
+        "evidence": "distribution is private (default) or public; 1–32 redirect URIs; grant types; scopes are requested at authorization time, not in the manifest."
+      },
+      {
+        "id": "source-4",
+        "title": "Building agents on Linear",
+        "url": "https://linear.app/developers/agents",
+        "publisher": "linear.app",
+        "evidence": "actor=app installs require admin permissions; app:assignable and app:mentionable scopes; admin scope cannot be combined with actor=app; distribution to other organizations goes through the integration directory."
+      },
+      {
+        "id": "source-5",
+        "title": "Linear integration directory",
+        "url": "https://linear.app/developers/integration-directory",
+        "publisher": "linear.app",
+        "evidence": "Submission form and asset sizes; Linear generally does not accept scripts or hobbyist apps; no review timing stated."
+      },
+      {
+        "id": "source-6",
+        "title": "Linear third-party app approvals",
+        "url": "https://linear.app/docs/third-party-application-approvals",
+        "publisher": "linear.app",
+        "evidence": "Owners/admins on any paid plan can require approval before members install third-party apps."
+      },
+      {
+        "id": "source-7",
+        "title": "Composio Linear toolkit",
+        "url": "https://docs.composio.dev/toolkits/linear",
+        "publisher": "docs.composio.dev",
+        "evidence": "Auth OAUTH2 and API_KEY; Composio-managed OAuth available; default scopes read, write, issues:create, comments:create."
+      },
+      {
+        "id": "source-8",
+        "title": "Linear API and webhooks settings",
+        "url": "https://linear.app/docs/api-and-webhooks",
+        "publisher": "linear.app",
+        "evidence": "OAuth applications are managed in Settings > Administration > API, which requires admin permissions."
+      }
+    ],
+    "tested": "Agent-generated from Linear's official developer pages through this app's live research flow, then desk-checked and corrected by a human against those pages plus Linear's agents, integration-directory, and admin help articles and Composio's Linear toolkit page. Corrected the invented 'scope approval process' and 'allow a few hours to propagate' claims, dropped an unrelated file-storage source, and added token lifetimes, the admin requirement for actor=app installs, and Composio's managed-auth listing. No Linear OAuth application was created.",
+    "uncertainties": [
+      "Linear's OAuth page does not say which roles can create apps; the Settings > Administration > API page requires admin permissions, so plan for an admin to do the app form.",
+      "Linear states no review process or timing for integration-directory listings; acceptance is at Linear's discretion.",
+      "Composio's default Linear auth config uses the user actor; whether its managed app supports actor=app agent installs was not verified."
+    ]
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "short": "Notion",
+    "mark": "N",
+    "color": "generated",
+    "category": "Docs & knowledge",
+    "level": "Low effort",
+    "tone": "low",
+    "active": "1–2 hrs",
+    "wait": "Listing review only: 5–10 business days (Notion-stated)",
+    "effort": "Low–medium",
+    "description": "Creating a public connection is quick, but the install scope is locked at creation and users choose which pages the integration can see. Marketplace listing is optional and reviewed separately.",
+    "managed": "Composio lists a managed OAuth app for the Notion toolkit (OAUTH2, plus API_KEY for internal-integration secrets that work in a single workspace). Use managed auth unless you need your own name and capabilities on Notion's consent screen or selected-workspace scoping.",
+    "effortBasis": "Planning range for about five steps: one Developer portal form, copying credentials to a secret store, a server-side code exchange, and a page-sharing test. Notion has no OAuth scopes to design and no review to use OAuth. Add listing preparation time only if you submit to the Marketplace.",
+    "steps": [
+      {
+        "title": "Check managed auth and pick the connection type",
+        "detail": "Confirm the Composio Notion toolkit covers your page actions with its managed OAuth app. If you need your own connection, choose one of three: an internal connection (one workspace, static token; only workspace owners can create one on Free and Plus plans), an OAuth integration installable in selected workspaces (cannot be listed), or a public integration installable in Any workspace. The install scope and the development workspace cannot be changed after creation.",
+        "time": "10–20 min",
+        "owner": "shared",
+        "doneWhen": "You have chosen managed or custom and, if custom, the install scope you will not need to change later.",
+        "sourceIds": [
+          "source-7",
+          "source-2",
+          "source-3",
+          "source-6"
+        ]
+      },
+      {
+        "title": "Create the connection in the Developer portal",
+        "detail": "At app.notion.com/developers/connections choose New connection, set Authentication method to OAuth, add your redirect URIs, set Installable in to Any workspace (public) or selected workspaces, and create it. On the Configuration tab choose capabilities (read, update, insert content, comments, user information) and copy the client ID and secret into environment variables or a secret manager, never into browser code.",
+        "time": "15–30 min",
+        "owner": "developer",
+        "doneWhen": "The connection shows a client ID, secret, your redirect URI, and the capabilities your agent needs.",
+        "sourceIds": [
+          "source-2",
+          "source-3",
+          "source-5"
+        ]
+      },
+      {
+        "title": "Send users to the authorization URL",
+        "detail": "Use the authorization URL from the Configuration tab: https://api.notion.com/v1/oauth/authorize with client_id, redirect_uri, response_type=code, owner=user, and a state value. There is no scope parameter. The user picks pages and databases in a page picker (only pages they fully control), and child pages inherit access. Each user authorizes individually.",
+        "time": "20–40 min",
+        "owner": "shared",
+        "doneWhen": "A test user lands on your redirect URI with a code parameter after choosing at least one page.",
+        "sourceIds": [
+          "source-1"
+        ]
+      },
+      {
+        "title": "Exchange the code server-side and store the tokens",
+        "detail": "POST https://api.notion.com/v1/oauth/token with HTTP Basic auth (client_id:client_secret), the Notion-Version header, and JSON grant_type=authorization_code, code, and redirect_uri. The /v1/oauth/* endpoints send no CORS headers, so this must run on your server. Store access_token, refresh_token, bot_id, workspace_id, and owner for every authorization and re-authorization; refresh with grant_type=refresh_token.",
+        "time": "30–60 min",
+        "owner": "developer",
+        "doneWhen": "A stored token can search and create a page inside the user's shared pages.",
+        "sourceIds": [
+          "source-1",
+          "source-5",
+          "source-8"
+        ]
+      },
+      {
+        "title": "Decide on a Marketplace listing",
+        "detail": "Public connections work without a listing. Only Any-workspace connections can be listed; Notion reviews every listing submission, requires a security review before listing, and says to expect a reply within 5–10 business days. Prepare the name, description, category, tags, images, and logo only if you list.",
+        "time": "15–30 min active",
+        "owner": "developer",
+        "doneWhen": "You know whether you will list, and the listing draft is ready if so.",
+        "sourceIds": [
+          "source-4",
+          "source-2"
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "symptom": "Authorized, but API calls return 404 or empty results?",
+        "nextAction": "The user must share specific pages with the connection in the page picker or later from the page's Share menu. Confirm the page is shared and the token exchange completed; if the exchange never finished, the connection has no page access.",
+        "sourceIds": [
+          "source-1",
+          "source-6"
+        ]
+      },
+      {
+        "symptom": "Need Any workspace but the connection was created for selected workspaces?",
+        "nextAction": "Create a new connection with the right install scope; the scope and development workspace cannot be changed after creation.",
+        "sourceIds": [
+          "source-2",
+          "source-3"
+        ]
+      },
+      {
+        "symptom": "Client secret or token visible in browser code, logs, or git?",
+        "nextAction": "Treat it as exposed: replace it, update every app using it, review connection activity, and keep the code exchange server-side.",
+        "sourceIds": [
+          "source-5"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "source-1",
+        "title": "Notion API authorization",
+        "url": "https://developers.notion.com/guides/authorization/overview",
+        "publisher": "developers.notion.com",
+        "evidence": "Internal connections, PATs, OAuth and public integrations; authorize parameters including owner=user; token endpoint with Basic auth; page picker; 'Marketplace submission or review is not required' to start authorization."
+      },
+      {
+        "id": "source-2",
+        "title": "Notion public integrations",
+        "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+        "publisher": "developers.notion.com",
+        "evidence": "New connection with OAuth method and Installable in Any workspace; install scope and development workspace fixed at creation; listing is optional and needs a Notion security review."
+      },
+      {
+        "id": "source-3",
+        "title": "Notion OAuth integrations (selected workspaces)",
+        "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+        "publisher": "developers.notion.com",
+        "evidence": "Selected-workspace integrations cannot be Marketplace-listed; the creator and development-workspace owners manage the connection."
+      },
+      {
+        "id": "source-4",
+        "title": "List on the Notion Marketplace",
+        "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+        "publisher": "developers.notion.com",
+        "evidence": "Only Any-workspace connections are eligible; Notion reviews every submission and says to expect a reply within 5–10 business days; connections work without a listing."
+      },
+      {
+        "id": "source-5",
+        "title": "Secure your Notion API credentials",
+        "url": "https://developers.notion.com/guides/authorization/credential-security",
+        "publisher": "developers.notion.com",
+        "evidence": "Code exchange requires the client secret and must run on a server; /v1/oauth/* sends no CORS headers; store tokens in environment variables or a secret manager."
+      },
+      {
+        "id": "source-6",
+        "title": "Notion help: create integrations with the API",
+        "url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+        "publisher": "notion.com",
+        "evidence": "On Free and Plus plans only workspace owners can create connections; only connections anyone can install appear in the gallery."
+      },
+      {
+        "id": "source-7",
+        "title": "Composio Notion toolkit",
+        "url": "https://docs.composio.dev/toolkits/notion",
+        "publisher": "docs.composio.dev",
+        "evidence": "Auth OAUTH2 and API_KEY; Composio-managed OAuth available; API keys work only with internal integrations."
+      },
+      {
+        "id": "source-8",
+        "title": "Notion create a token reference",
+        "url": "https://developers.notion.com/reference/create-a-token",
+        "publisher": "developers.notion.com",
+        "evidence": "Token endpoint request and response fields, Notion-Version requirement, refresh_token may be null; no access-token lifetime stated."
+      }
+    ],
+    "tested": "Agent-generated from Notion's official developer pages through this app's live research flow, then desk-checked and corrected by a human against Notion's connections, public-integration, Marketplace-listing, credential-security and help-center pages and Composio's Notion toolkit page. Corrected the 'review timing not stated' claim (Notion states 5–10 business days for listing review), replaced the open question about OAuth scopes with Notion's capabilities-plus-page-picker model, added who may create connections, and dropped an unrelated MCP source. No Notion connection was created.",
+    "uncertainties": [
+      "The Notion pages reviewed do not state access or refresh token lifetimes; handle a null refresh_token and plan for refresh.",
+      "Notion's help center says new connections start internal and are converted to public, while the developer guide creates an OAuth connection directly; follow the portal UI you see.",
+      "Whether the Composio-managed Notion app's capabilities match the page actions you need was not verified."
+    ]
+  },
+  {
+    "id": "zoom",
+    "name": "Zoom",
+    "short": "Zoom",
+    "mark": "Z",
+    "color": "generated",
+    "category": "Meetings & video",
+    "level": "Medium effort",
+    "tone": "medium",
+    "active": "2–4 hrs",
+    "wait": "Beta share: 3–4 business days (Zoom-stated); Marketplace review: not stated",
+    "effort": "Medium",
+    "description": "A General app is quick to create and testable in your own account at once. Letting other Zoom accounts install is the long pole: beta sharing needs Zoom approval and Marketplace publication needs a two-phase review.",
+    "managed": "Composio lists a managed OAuth app for the Zoom toolkit (OAUTH2). Its default config requests granular scopes for meetings, webinars, recordings, contacts, and users. Create your own General app only for your own consent-screen name, different scopes, or an admin-managed (account-level) install.",
+    "effortBasis": "Planning range for a user-managed General app: role check, app form, management type, redirect URL plus OAuth allow list, scope selection with written scope descriptions, Local Test, and a code-exchange test. Beta sharing or Marketplace publication adds security documentation and review waits that are not counted here.",
+    "steps": [
+      {
+        "title": "Check managed auth and pick the management type",
+        "detail": "Confirm the Composio Zoom toolkit covers your meeting actions with its managed app. If you need your own app, decide user-managed (each user installs; access only to that user's data) versus admin-managed (account admins install; can access account users' data by scope). Changing the type later means reconfirming features and scopes.",
+        "time": "15–30 min",
+        "owner": "shared",
+        "doneWhen": "Managed vs custom and user- vs admin-managed are written down with the reason.",
+        "sourceIds": [
+          "source-8",
+          "source-2"
+        ]
+      },
+      {
+        "title": "Create the General app",
+        "detail": "You must be the account owner, an account admin, or hold the Zoom for developers role. In the App Marketplace choose Develop > Build an app > General app. Set Basic Information and the management type, then note the development client ID and secret; production credentials are separate and used when you publish.",
+        "time": "10–20 min",
+        "owner": "developer",
+        "doneWhen": "The app appears under Created apps with development credentials visible.",
+        "sourceIds": [
+          "source-2"
+        ]
+      },
+      {
+        "title": "Configure redirect URL, allow list, and scopes",
+        "detail": "Enter the OAuth redirect URL and add it (or its domain) to the required OAuth allow list; Strict Mode tightens matching. On Scopes, use Add Scopes per product and write a scope description for each; Zoom's security review team can reject scopes it judges unnecessary. Zoom enables no scopes by default, so add every granular scope your tools call, for example meeting:write:meeting and user:read:user.",
+        "time": "30–60 min",
+        "owner": "developer",
+        "doneWhen": "The redirect URL is on the allow list and every granular scope has a one-line justification.",
+        "sourceIds": [
+          "source-2",
+          "source-8"
+        ]
+      },
+      {
+        "title": "Test in your own account",
+        "detail": "On Local Test click Add App Now, then Allow. Send a user to https://zoom.us/oauth/authorize with response_type=code, client_id, redirect_uri, and state, then POST the code from your server to https://zoom.us/oauth/token with a Basic header (client_id:client_secret) and grant_type=authorization_code. Expect a 1-hour access token and a 90-day refresh token; always store the newest refresh token.",
+        "time": "30–60 min",
+        "owner": "agent",
+        "doneWhen": "The token response includes access_token and refresh_token, and a meetings API call succeeds.",
+        "sourceIds": [
+          "source-1",
+          "source-2"
+        ]
+      },
+      {
+        "title": "Plan distribution beyond your account",
+        "detail": "Private apps can only be shared inside your account. To let a limited number of outside users install, open Production > Beta Test > Share App and use Request to Share; Zoom reviews case by case, asks for SSDLC documentation, SAST/DAST results, a privacy policy and TLS 1.2+, and says it replies within 3–4 business days. The publishable URL lasts 4 weeks (two extensions) and caps installs at 100 for user-level or 10 for account-level private apps. For general availability, submit for the two-phase Marketplace review (operations, then security); listed vs unlisted can be switched later without review. Review time is not stated.",
+        "time": "30–60 min active",
+        "owner": "developer",
+        "doneWhen": "You have chosen own-account, beta share, or Marketplace publication and know the materials each needs.",
+        "sourceIds": [
+          "source-3",
+          "source-4",
+          "source-5",
+          "source-7"
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "symptom": "Redirect URI mismatch (error 4709)?",
+        "nextAction": "Make redirect_uri in the authorize URL and the token request match the configured OAuth redirect URL exactly, and confirm it is on the OAuth allow list.",
+        "sourceIds": [
+          "source-6",
+          "source-2"
+        ]
+      },
+      {
+        "symptom": "Invalid or missing client (errors 4702, 4704, 4706)?",
+        "nextAction": "Check the Basic header carries the correct client_id:client_secret for the environment you are testing (development vs production) and that grant_type is present. Error 4717 means the app is disabled; contact Zoom support.",
+        "sourceIds": [
+          "source-6"
+        ]
+      },
+      {
+        "symptom": "Authorization code expired or invalid (4733, 4734)?",
+        "nextAction": "Codes last 5 minutes. Send the user through the flow again and exchange the code immediately on your server.",
+        "sourceIds": [
+          "source-6"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "source-1",
+        "title": "Zoom OAuth 2.0",
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "publisher": "developers.zoom.us",
+        "evidence": "Authorize/token/revoke endpoints, Basic auth, server-side exchange, 1-hour access and 90-day refresh tokens, PKCE for public clients, Local Test Add App Now, reauthorization when scopes change."
+      },
+      {
+        "id": "source-2",
+        "title": "Create a General app",
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "publisher": "developers.zoom.us",
+        "evidence": "Owner/admin/Zoom for developers role; Develop > Build an app > General app; admin-managed vs user-managed; OAuth redirect URL and allow list; scope descriptions reviewed by Zoom security; beta apps limited to your account."
+      },
+      {
+        "id": "source-3",
+        "title": "Sharing private and beta apps",
+        "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps/",
+        "publisher": "developers.zoom.us",
+        "evidence": "Authorization URL is also called a Publishable URL; sharing outside your account needs Zoom approval, replies within 3–4 business days, 4-week windows with two extensions, 100/10 install caps, security artifacts required."
+      },
+      {
+        "id": "source-4",
+        "title": "Distribute your app",
+        "url": "https://developers.zoom.us/docs/distribute/",
+        "publisher": "developers.zoom.us",
+        "evidence": "Public apps require App Submission Review in two phases; internal apps skip standard review; Terms of Use, Privacy Policy, documentation and Support URL required."
+      },
+      {
+        "id": "source-5",
+        "title": "Zoom app review process",
+        "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+        "publisher": "developers.zoom.us",
+        "evidence": "Review steps, OWASP-based security testing, and the statement that review time varies with app quality; no duration stated."
+      },
+      {
+        "id": "source-6",
+        "title": "Zoom OAuth error messages",
+        "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+        "publisher": "developers.zoom.us",
+        "evidence": "Error codes 4702/4704 invalid client, 4706 missing credentials, 4709 redirect mismatch, 4717 app disabled, 4733 code expired (5 minutes), 4734 invalid code."
+      },
+      {
+        "id": "source-7",
+        "title": "Zoom app discoverability",
+        "url": "https://developers.zoom.us/docs/build-flow/app-listing/eu-and-discoverability/",
+        "publisher": "developers.zoom.us",
+        "evidence": "Listed vs unlisted apps; switching between them does not need an update request or Marketplace review."
+      },
+      {
+        "id": "source-8",
+        "title": "Composio Zoom toolkit",
+        "url": "https://docs.composio.dev/toolkits/zoom",
+        "publisher": "docs.composio.dev",
+        "evidence": "Auth OAUTH2; Composio-managed OAuth available; default granular scopes; Zoom enables no scopes by default, so a custom app must add them."
+      }
+    ],
+    "tested": "Agent-generated from Zoom's official developer pages through this app's live research flow, then desk-checked and corrected by a human against Zoom's OAuth, app-creation, sharing, distribution, review-process and error pages and Composio's Zoom toolkit page. Added the developer-role prerequisite, the user- vs admin-managed choice, the OAuth allow list, scope descriptions, token lifetimes, and the beta publishable-URL approval and Marketplace review paths the draft omitted; corrected the 4702/4706 error descriptions and the unverified dev.zoom.us sign-up claim. No Zoom app was created or submitted.",
+    "uncertainties": [
+      "Zoom states no duration for Marketplace App Submission Review; only the beta share request has a stated 3–4 business day reply.",
+      "Which granular scopes your agent needs and whether Zoom's security review accepts them was not checked against a real app.",
+      "Whether admin-managed installs or an admin's pre-approval settings apply in your customers' accounts depends on each account's policy."
+    ]
   }
 ]
