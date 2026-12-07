@@ -53,3 +53,5 @@ Vercel Function filesystems are read-only except for temporary per-instance stor
 - The zero-cost default has no live web verification. Claims and timing in generated drafts should be checked against current official sources.
 - OpenRouter free-model quotas and provider availability can change. Search/fetch may add separate costs.
 - URL-carried guides can create long URLs; there is no revocation or central update once a link is shared.
+- Submitted-site research follows at most three HTTPS redirects, re-checking each hop against the same public-address rules, and reads at most 3 MB per page. Same-site links are ranked so OAuth, scope, and app-review pages are fetched before general documentation.
+- The hosted function is limited to 60 seconds. The model call is aborted in time to return a retry message; `openrouter/free` latency varies widely (observed 6–90 seconds), so a retry may be needed.
