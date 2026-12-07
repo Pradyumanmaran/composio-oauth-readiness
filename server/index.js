@@ -241,6 +241,8 @@ app.post("/api/research", clientLimiter, async (req, res) => {
           headers: { Authorization: `Bearer ${apiKey}`, "HTTP-Referer": process.env.APP_URL || "http://localhost:5173", "X-Title": "OAuth Readiness Guide", "Content-Type": "application/json" },
           body: JSON.stringify({
             model: candidate, instructions: system, input: context,
+            // Reasoning models spend most of their latency on hidden thinking; the guide is a structured summary of fetched text, so it is disabled unless opted in.
+            ...(process.env.OPENROUTER_REASONING === "true" ? {} : { reasoning: { enabled: false } }),
             ...(webToolsEnabled ? { tools: [{ type: "openrouter:web_search" }, { type: "openrouter:web_fetch" }] } : {}),
           }),
         });
